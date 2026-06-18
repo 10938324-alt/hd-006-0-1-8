@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'ride-buddy-board:v2';
+const STORAGE_KEY = 'ride-buddy-board:v3';
 
 export function loadState(fallbackState) {
   try {

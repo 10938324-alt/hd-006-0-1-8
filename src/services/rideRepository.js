@@ -1,6 +1,6 @@
 import { defaultState } from './seedData';
 import { loadState, saveState } from './storage';
-import { getAverageRating, getCreditScore, getMonthlyRatingTrend, getPositiveRate, getRankingScore } from '../utils/scoring';
+import { calculateRankingsForMonth, getAverageRating, getCreditScore, getMonthlyTrend, getPositiveRate, getRankingScore } from '../utils/scoring';
 
 function createId(prefix) {
   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
@@ -137,13 +137,35 @@ export function createRideRepository() {
       (a, b) => new Date(b.departureTime) - new Date(a.departureTime)
     );
 
+    const allProfiles = getProfiles(rides);
+    const profilesWithTrend = allProfiles.map((p) => ({
+      ...p,
+      trendData: getMonthlyTrend(p.id, rides, 3),
+    }));
+
+    const ratingTrend = getMonthlyTrend(publisherId, rides, 3);
+
+    const rankingTrend = ratingTrend.map((monthData, monthIndex) => {
+      const monthlyRankings = calculateRankingsForMonth(profilesWithTrend, monthIndex);
+      const userRanking = monthlyRankings.find((p) => p.id === publisherId);
+      return {
+        ...monthData,
+        rank: userRanking?.rank ?? null,
+        totalUsers: monthlyRankings.length,
+      };
+    });
+
+    const currentRanking = calculateRankingsForMonth(profilesWithTrend, ratingTrend.length - 1);
+    const currentUserRank = currentRanking.find((p) => p.id === publisherId);
+
     return {
       ...profile,
       averageRating: getAverageRating(profile.reviews),
       positiveRate: getPositiveRate(profile.reviews),
       creditScore: getCreditScore(profile),
       rankingScore: getRankingScore(profile),
-      ratingTrend: getMonthlyRatingTrend(profile.reviews, 3),
+      currentRank: currentUserRank?.rank ?? null,
+      ratingTrend: rankingTrend,
       reviews: allReviews,
       rideHistory: historyRides,
     };

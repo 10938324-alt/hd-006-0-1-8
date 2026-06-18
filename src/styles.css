@@ -711,8 +711,257 @@ dd {
 
 .trend-chart svg {
   width: 100%;
-  height: 220px;
+  height: 240px;
   display: block;
+}
+
+.trend-container {
+  margin-top: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.trend-chart-wrapper {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(23, 33, 31, 0.08);
+}
+
+.chart-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: #66736f;
+  font-weight: 600;
+}
+
+.chart-legend {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-score {
+  background: #1f6f60;
+}
+
+.legend-rank {
+  background: #d26233;
+  background-image: linear-gradient(to right, #d26233 50%, transparent 50%);
+  background-size: 8px 3px;
+}
+
+.rank-badge {
+  background: linear-gradient(135deg, #1f6f60 0%, #2a8a78 100%);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rank-badge strong {
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.score-formula-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(23, 33, 31, 0.08);
+}
+
+.score-formula-card h4 {
+  margin: 0 0 12px;
+  font-size: 0.95rem;
+  color: #17211f;
+}
+
+.formula-note {
+  color: #1f6f60;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.formula {
+  background: #f7faf8;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border-left: 3px solid #1f6f60;
+}
+
+.formula code {
+  font-family: 'SF Mono', Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  color: #1f6f60;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.factor-breakdown {
+  display: grid;
+  gap: 12px;
+}
+
+.factor-item {
+  display: grid;
+  gap: 6px;
+}
+
+.factor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.factor-name {
+  font-weight: 700;
+  color: #17211f;
+  font-size: 0.86rem;
+}
+
+.factor-weight {
+  font-size: 0.76rem;
+  color: #99a19d;
+  font-weight: 600;
+}
+
+.factor-bar {
+  height: 8px;
+  background: #eef5f2;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.factor-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.factor-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.factor-value {
+  color: #52615d;
+  font-weight: 600;
+}
+
+.factor-contribution {
+  color: #1f6f60;
+  font-weight: 700;
+}
+
+.trend-detail-list {
+  display: grid;
+  gap: 12px;
+}
+
+.trend-month-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid rgba(23, 33, 31, 0.08);
+  display: grid;
+  gap: 12px;
+}
+
+.month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.month-header strong {
+  color: #17211f;
+  font-size: 0.95rem;
+}
+
+.month-rank {
+  background: #fef3ef;
+  color: #d26233;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.month-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.month-score .score-label {
+  font-size: 0.78rem;
+  color: #66736f;
+  font-weight: 600;
+}
+
+.month-score .score-value {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1f6f60;
+}
+
+.month-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(23, 33, 31, 0.06);
+  border-bottom: 1px solid rgba(23, 33, 31, 0.06);
+}
+
+.month-stat {
+  text-align: center;
+  display: grid;
+  gap: 4px;
+}
+
+.month-stat .stat-label {
+  font-size: 0.72rem;
+  color: #99a19d;
+  font-weight: 600;
+}
+
+.month-stat .stat-value {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #17211f;
+}
+
+.month-factors {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.month-factor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #52615d;
+  font-weight: 600;
+}
+
+.factor-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
 }
 
 .trend-empty {
@@ -879,5 +1128,19 @@ dd {
 
   .publisher-row .publisher-info div {
     text-align: left;
+  }
+
+  .month-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-heading {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .chart-title {
+    flex-wrap: wrap;
   }
 }
