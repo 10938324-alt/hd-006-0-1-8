@@ -10,10 +10,10 @@
     <ol class="rank-list">
       <li v-for="profile in leaderboard" :key="profile.id">
         <span class="rank">{{ profile.rank }}</span>
-        <div>
+        <button type="button" class="rank-user" @click="$emit('viewProfile', profile.id)">
           <strong>{{ profile.name }}</strong>
           <p>{{ profile.tripCount }} 次出行 · 好评率 {{ profile.positiveRate }}%</p>
-        </div>
+        </button>
         <span class="score">{{ profile.creditScore }}</span>
       </li>
     </ol>
@@ -29,6 +29,8 @@ const props = defineProps({
     required: true,
   },
 });
+
+defineEmits(['viewProfile']);
 
 const leaderboard = computed(() => props.profiles.map((profile, index) => ({
   ...profile,

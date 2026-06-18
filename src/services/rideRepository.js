@@ -1,6 +1,6 @@
 import { defaultState } from './seedData';
 import { loadState, saveState } from './storage';
-import { getAverageRating, getCreditScore, getPositiveRate, getRankingScore } from '../utils/scoring';
+import { getAverageRating, getCreditScore, getMonthlyRatingTrend, getPositiveRate, getRankingScore } from '../utils/scoring';
 
 function createId(prefix) {
   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
@@ -108,11 +108,53 @@ export function createRideRepository() {
     }));
   }
 
+  function getPublisherDetail(publisherId, rides = state.rides) {
+    const publisherRides = rides.filter((ride) => ride.publisherId === publisherId);
+
+    if (!publisherRides.length) {
+      return null;
+    }
+
+    const profile = publisherRides.reduce(
+      (acc, ride) => {
+        acc.tripCount += ['已出发', '已完成'].includes(ride.status) ? 1 : 0;
+        acc.reviews.push(...ride.reviews);
+        return acc;
+      },
+      {
+        id: publisherId,
+        name: publisherRides[0].publisherName,
+        tripCount: 0,
+        reviews: [],
+      }
+    );
+
+    const allReviews = [...profile.reviews].sort(
+      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+    );
+
+    const historyRides = [...publisherRides].sort(
+      (a, b) => new Date(b.departureTime) - new Date(a.departureTime)
+    );
+
+    return {
+      ...profile,
+      averageRating: getAverageRating(profile.reviews),
+      positiveRate: getPositiveRate(profile.reviews),
+      creditScore: getCreditScore(profile),
+      rankingScore: getRankingScore(profile),
+      ratingTrend: getMonthlyRatingTrend(profile.reviews, 3),
+      reviews: allReviews,
+      rideHistory: historyRides,
+    };
+  }
+
   return {
     getState,
     addRide,
     addReview,
     updateRideStatus,
     getProfiles,
+    getPublisherDetail,
   };
 }

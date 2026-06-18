@@ -40,6 +40,10 @@ export function useRideBoard() {
     state.value = nextState;
   }
 
+  function getPublisherDetail(publisherId) {
+    return repository.getPublisherDetail(publisherId, state.value.rides);
+  }
+
   return {
     filters,
     rides,
@@ -49,5 +53,6 @@ export function useRideBoard() {
     addRide: (payload) => refresh(repository.addRide(payload)),
     addReview: (rideId, review) => refresh(repository.addReview(rideId, review)),
     updateRideStatus: (rideId, status) => refresh(repository.updateRideStatus(rideId, status)),
+    getPublisherDetail,
   };
 }

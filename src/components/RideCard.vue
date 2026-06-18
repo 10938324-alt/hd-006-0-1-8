@@ -24,10 +24,15 @@
     </p>
 
     <div class="publisher-row">
-      <div>
-        <strong>{{ ride.publisherName }}</strong>
-        <span>信誉 {{ profile.creditScore }} · {{ profile.tripCount }} 次出行</span>
-      </div>
+      <button type="button" class="publisher-info" @click.stop="$emit('viewProfile', ride.publisherId)">
+        <div class="avatar" :style="{ background: avatarColor }">
+          {{ avatarText }}
+        </div>
+        <div>
+          <strong>{{ ride.publisherName }}</strong>
+          <span>信誉 {{ profile.creditScore }} · {{ profile.tripCount }} 次出行</span>
+        </div>
+      </button>
       <button type="button" @click="$emit('select', ride)">详情</button>
     </div>
   </article>
@@ -48,11 +53,19 @@ const props = defineProps({
   },
 });
 
-defineEmits(['select']);
+defineEmits(['select', 'viewProfile']);
 
 const seatLabel = computed(() => (
   props.ride.seatMode === 'available'
     ? `余 ${props.ride.seatCount} 座`
     : `需 ${props.ride.seatCount} 座`
 ));
+
+const avatarColors = ['#1f6f60', '#d26233', '#89610b', '#5f6670', '#4a7c59'];
+const avatarColor = computed(() => {
+  const hash = props.ride.publisherName.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  return avatarColors[hash % avatarColors.length];
+});
+
+const avatarText = computed(() => props.ride.publisherName.slice(0, 1));
 </script>

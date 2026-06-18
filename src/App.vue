@@ -14,7 +14,7 @@
     <div class="workspace">
       <aside class="sidebar">
         <RideForm @submit="handleAddRide" />
-        <LeaderboardPanel :profiles="leaderboard" />
+        <LeaderboardPanel :profiles="leaderboard" @view-profile="handleViewProfile" />
       </aside>
 
       <section class="board-area">
@@ -34,6 +34,7 @@
             :ride="ride"
             :profile="getProfile(ride.publisherId)"
             @select="selectedRideId = ride.id"
+            @view-profile="handleViewProfile"
           />
         </div>
 
@@ -52,12 +53,19 @@
       @review="handleAddReview"
       @status-change="handleStatusChange"
     />
+
+    <PublisherProfileModal
+      v-if="selectedPublisher"
+      :publisher="selectedPublisher"
+      @close="selectedPublisherId = ''"
+    />
   </main>
 </template>
 
 <script setup>
 import { computed, ref } from 'vue';
 import LeaderboardPanel from './components/LeaderboardPanel.vue';
+import PublisherProfileModal from './components/PublisherProfileModal.vue';
 import RideCard from './components/RideCard.vue';
 import RideDetailModal from './components/RideDetailModal.vue';
 import RideFilters from './components/RideFilters.vue';
@@ -74,10 +82,16 @@ const {
   addRide,
   addReview,
   updateRideStatus,
+  getPublisherDetail,
 } = useRideBoard();
 
 const selectedRideId = ref('');
 const selectedRide = computed(() => rides.value.find((ride) => ride.id === selectedRideId.value));
+
+const selectedPublisherId = ref('');
+const selectedPublisher = computed(() => (
+  selectedPublisherId.value ? getPublisherDetail(selectedPublisherId.value) : null
+));
 
 function getProfile(profileId) {
   return profiles.value.find((profile) => profile.id === profileId) ?? {
@@ -101,5 +115,9 @@ function handleAddReview(rideId, review) {
 
 function handleStatusChange(rideId, status) {
   updateRideStatus(rideId, status);
+}
+
+function handleViewProfile(publisherId) {
+  selectedPublisherId.value = publisherId;
 }
 </script>
